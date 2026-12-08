@@ -22,14 +22,6 @@ confidence level) and a **recommendation** (a suggestion to test, not a proven c
   [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy). The publisher never receives them.
 - Full policy: [PRIVACY.md](https://github.com/matteys001/youtube-claude-mcp/blob/main/PRIVACY.md).
 
-## Live analytics
-
-If the CreatorOS MCP tools (`youtube_*`) are connected, the skill uses them instead of an export, for live private
-analytics, retention curves, search terms and comment questions. The CreatorOS MCP server is installed separately
-(Claude Desktop or Claude Code) from the
-[`local-server` branch](https://github.com/matteys001/youtube-claude-mcp/tree/local-server); a hosted version is
-planned in [docs/REMOTE_CONNECTOR_PLAN.md](docs/REMOTE_CONNECTOR_PLAN.md).
-
 ## Contents
 
 ```
