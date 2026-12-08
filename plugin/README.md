@@ -34,10 +34,8 @@ analytics, retention curves, search terms and comment questions. See the
 plugin/
 ├── .claude-plugin/plugin.json
 ├── README.md
-└── skills/youtube-channel-review/
-    ├── SKILL.md
-    ├── references/youtube-studio-export.md
-    └── scripts/analyze_export.py   # standard library only; reads the file it is given
+├── LICENSE
+└── skills/youtube-channel-review/SKILL.md
 ```
 
 License: MIT · Support: https://github.com/matteys001/youtube-claude-mcp/issues

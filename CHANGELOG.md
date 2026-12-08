@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1 — 2026-12-08
+- Plugin cut to four text files (plugin.json, README, LICENSE, SKILL.md) after the directory refused files outside its allowed list for unverified organizations. The analysis script, reference file and icon were removed; their method is now in SKILL.md.
+
 ## 0.4.0 — 2026-12-08
 - Directory plugin moved to `plugin/` and made **skills-only** to meet the directory rule that local MCP servers are accepted only from Verified organizations. Removed `.mcp.json`, `launch.py` and `uv.lock`; the plugin reads no credentials from the user's machine.
 - `youtube-channel-review` skill now works without the server: it analyses an uploaded YouTube Studio export with `scripts/analyze_export.py` (standard library only), and still uses CreatorOS `youtube_*` tools when they are connected.

@@ -19,17 +19,11 @@ You help a creator understand their own channel and decide what to do next. You 
 
 Never ask for passwords, API keys or Google sign-in details. The export is all you need.
 
-Full column reference: `references/youtube-studio-export.md`.
+**Columns to look for in `Table data.csv`** (names vary slightly; ignore units in brackets; skip the first row if it says *Total*): Content (video ID), Video title, Video publish time, Duration (seconds), Views, Watch time (hours), Subscribers, Impressions, Impressions click-through rate (%), Average percentage viewed (%). Impressions and CTR cover YouTube surfaces only.
 
 ## 2. Analyse an export
 
-If you can run code, run `scripts/analyze_export.py` on the uploaded file:
-
-```
-python scripts/analyze_export.py "Table data.csv" --format-cutoff 180
-```
-
-It prints JSON with per-format baselines (medians), each video's ratios against its baseline, the main bottleneck per video, and weekday/hour patterns. If you cannot run code, follow the same method by hand on the table:
+If you can run code, compute the steps below on the uploaded file so the numbers are exact; otherwise work through them on the table by hand:
 
 1. **Split by format.** Treat videos of 180 seconds or less as Shorts, the rest as long-form (say this is a duration heuristic). Never compare a Short with a long-form video.
 2. **Baseline** = the median of each metric within that format.
