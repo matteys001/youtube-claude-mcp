@@ -10,11 +10,11 @@ CreatorOS runs **entirely on your own computer**. It has no CreatorOS server, no
 
 ## Claude directory plugin
 
-The CreatorOS **plugin** (the `plugin/` folder, listed in the Claude directory) contains only instructions for Claude
+The CreatorOS **plugin** (the `main` branch of this repository, listed in the Claude directory) contains only instructions for Claude
 and a small analysis script. It installs no server, asks for no keys or sign-in, and reads only the YouTube Studio
 export files you choose to upload into your conversation. Those files are handled by Anthropic under the
 [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy); the publisher of CreatorOS never receives them.
-Sections 1 to 5 below describe the separately installed local server.
+Sections 1 to 5 below describe the separately installed local server (`local-server` branch).
 
 ## 1. What data CreatorOS accesses
 

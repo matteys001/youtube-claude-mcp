@@ -34,7 +34,7 @@ the work is in `server.py` (HTTP transport), `auth.py` (web OAuth flow, per-user
 5. **Google verification.** Submit the consent screen for verification (scope justifications and a short demo video of
    the sign-in and a tool call). Until approved, the app is limited to test users.
 6. **Test** in claude.ai (Settings → Connectors → Add custom connector → the URL), Claude Desktop and Claude Code.
-7. **Directory.** Submit the URL as an **MCP connector**, then add it to the plugin by creating `plugin/.mcp.json`:
+7. **Directory.** Submit the URL as an **MCP connector**, then add it to the plugin by creating `.mcp.json` at the repository root:
 
    ```json
    {

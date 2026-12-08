@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.2 — 2026-12-08
+- `main` is now only the Claude plugin, at the repository root, because the directory scans the root and refuses `.py` and other restricted files from unverified organizations. The local MCP server source moved to the `local-server` branch.
+
 ## 0.4.1 — 2026-12-08
 - Plugin cut to four text files (plugin.json, README, LICENSE, SKILL.md) after the directory refused files outside its allowed list for unverified organizations. The analysis script, reference file and icon were removed; their method is now in SKILL.md.
 

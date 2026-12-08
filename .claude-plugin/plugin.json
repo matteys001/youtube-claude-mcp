@@ -1,7 +1,7 @@
 {
   "name": "creatoros-youtube",
   "displayName": "CreatorOS – YouTube Creator Intelligence",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Ask Claude how your YouTube channel is really doing. Upload your YouTube Studio analytics export and get per-video bottlenecks (click, discovery, retention, subscriber conversion), fair same-format comparisons, publishing-time patterns and a weekly action plan. Read-only; nothing is installed on your computer.",
   "author": {
     "name": "Sumit Mattey",
@@ -18,7 +18,7 @@
     "content-strategy",
     "growth"
   ],
-  "documentationUrl": "https://github.com/matteys001/youtube-claude-mcp/blob/main/plugin/README.md",
+  "documentationUrl": "https://github.com/matteys001/youtube-claude-mcp/#readme",
   "privacyPolicyUrl": "https://github.com/matteys001/youtube-claude-mcp/blob/main/PRIVACY.md",
   "termsOfServiceUrl": "https://github.com/matteys001/youtube-claude-mcp/blob/main/TERMS.md",
   "supportUrl": "https://github.com/matteys001/youtube-claude-mcp/issues"
