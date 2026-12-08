@@ -9,7 +9,7 @@ The complete project wiki is available in [docs/wiki](docs/wiki/Home.md), includ
 
 # CreatorOS – YouTube Creator Intelligence for Claude
 
-![version](https://img.shields.io/badge/version-0.3.5-blue) ![plugin](https://img.shields.io/badge/Claude-plugin-orange) ![extension](https://img.shields.io/badge/Claude%20Desktop-extension%20(MCPB)-purple) ![access](https://img.shields.io/badge/YouTube%20access-read--only-green) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![version](https://img.shields.io/badge/version-0.4.0-blue) ![plugin](https://img.shields.io/badge/Claude-plugin-orange) ![extension](https://img.shields.io/badge/Claude%20Desktop-extension%20(MCPB)-purple) ![access](https://img.shields.io/badge/YouTube%20access-read--only-green) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ## Description
 
@@ -43,19 +43,26 @@ Every answer is labelled so you know what is fact and what is a suggestion:
 
 ## Installation
 
-CreatorOS runs **on your computer**, so it works in **Claude Cowork** (desktop app) and **Claude Code**. It does not run in claude.ai web chat (local servers are not loaded there).
+### Option 0 — Claude plugin (directory listing, no install)
 
-**Prerequisites for the plugin:** Python 3.10+ on your PATH, and the `uv` Python runner (one-time, 1 minute). CreatorOS runs with the exact package versions pinned in `uv.lock`.
-- Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-- macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-
-### Option 0 — Claude plugin (Cowork and Claude Code)
+The Claude plugin lives in the [`plugin/`](plugin/README.md) folder. It adds the **youtube-channel-review** skill: upload your
+YouTube Studio analytics export and Claude finds each video's bottleneck, what to replicate and when to publish.
+Nothing runs on your computer and no keys or sign-in are needed.
 
 - **From the Claude directory** (once listed): **Customize → Browse plugins**, search *CreatorOS*, click **Add**.
-- **Cowork, before listing:** on GitHub click **Code → Download ZIP**, then in Claude **Customize → Plugins → Add → Upload plugin** and choose the ZIP.
-- **Claude Code:** `claude --plugin-dir ./youtube-claude-mcp` (from a clone of this repo).
+- **Claude Code:** `claude --plugin-dir ./youtube-claude-mcp/plugin` (from a clone of this repo).
 
-The plugin adds the CreatorOS server and a **youtube-channel-review** skill that teaches Claude which tool to use for each question. Then complete [Configuration](#configuration).
+When the hosted CreatorOS connector is live ([plan](docs/REMOTE_CONNECTOR_PLAN.md)), the same plugin will connect to it
+for live, private analytics.
+
+### Live analytics today: the local server (Options A and B)
+
+The full CreatorOS MCP server (live Google sign-in, private analytics, history) runs **on your computer**, so it works in
+**Claude Desktop** and **Claude Code**. It is installed by hand and is not part of the directory plugin.
+
+**Prerequisite:** Python 3.10+ (Option B) or Claude Desktop (Option A). Option A also uses the `uv` Python runner:
+- Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+- macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
 ### Option A — Claude Desktop extension
 
@@ -335,11 +342,9 @@ npm i -g @anthropic-ai/mcpb && mcpb pack . creatoros-youtube.mcpb   # build the 
 Project structure:
 ```
 youtube-claude-mcp/
-├── .claude-plugin/plugin.json  # Claude plugin manifest (directory listing)
-├── .mcp.json              # Plugin's local MCP server definition (python launch.py)
-├── launch.py              # Starts the server with uv using pinned versions (uv.lock)
-├── uv.lock                # Exact dependency versions
-├── skills/youtube-channel-review/SKILL.md  # Workflow skill for Claude
+├── plugin/                # Claude directory plugin (skill only, no local server)
+│   ├── .claude-plugin/plugin.json
+│   └── skills/youtube-channel-review/  # SKILL.md, export reference, analyze_export.py
 ├── manifest.json          # Claude Desktop extension manifest (MCPB 0.4, uv runtime)
 ├── main.py                # Extension entry point
 ├── icon.png               # 512×512 icon

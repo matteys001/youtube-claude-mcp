@@ -5,3 +5,4 @@ acceptance_results.*
 client_secret.json
 dist/
 *.mcpb
+uv.lock

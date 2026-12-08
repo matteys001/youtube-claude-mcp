@@ -13,34 +13,28 @@ Since **25 September 2026** the Claude directory takes submissions through the d
 Local desktop extensions (MCPB) are no longer accepted as standalone listings; a local server must ship inside a plugin.
 Local MCP servers in plugins load in **Cowork (on the user's computer) and Claude Code**, not in claude.ai web chat.
 
-## Readiness
+## Readiness (0.4.0)
 
 | Check | Status |
 |---|---|
-| `.claude-plugin/plugin.json` (name, version, description, author, license) | ✅ |
-| `.mcp.json` local server (`uv run --directory ${CLAUDE_PLUGIN_ROOT} main.py`) | ✅ |
-| Skill: `skills/youtube-channel-review/SKILL.md` | ✅ |
-| README ≥ 40 words, says what it does, how to use, what data goes where | ✅ |
-| LICENSE (MIT) | ✅ |
-| `claude plugin validate` | ✅ Validation passed, nothing to report |
-| Every tool has `title` + `readOnlyHint` or `destructiveHint` | ✅ (enforced by tests) |
-| Privacy policy URL | ✅ https://github.com/matteys001/youtube-claude-mcp/blob/main/PRIVACY.md (move to own domain before Google OAuth verification) |
-| Tested in Cowork on Windows and macOS | ⚠️ To do (upload ZIP: Customize → Plugins → Add → Upload plugin) |
-| Google OAuth: shared, verified client | ⚠️ Recommended before wide release (see below) |
+| Plugin folder `plugin/` with `.claude-plugin/plugin.json` | ✅ |
+| No local MCP server in the plugin (no `.mcp.json`, launcher or lockfile) | ✅ |
+| Reads no credentials from the user's machine; no keys or settings needed | ✅ |
+| Only readable text files (skill, reference, stdlib Python script) | ✅ |
+| README with what it does, how to use it, what data goes where | ✅ `plugin/README.md` |
+| Privacy policy, terms, MIT license | ✅ |
 
 ## Portal steps (Plugin bundle)
 
-1. Connect your GitHub account to claude.ai (the account needs push access to `matteys001/youtube-claude-mcp`).
-2. Portal → **Submit** → **Plugin bundle**.
-3. **Repository:** `matteys001/youtube-claude-mcp` · **Plugin path:** leave empty (repo root) · **Branch:** `main`.
-4. **Validate.**
-5. **Data-handling answers:**
-   - Reads personal data? **Yes** — the user's own YouTube channel data (channel/video metadata, private YouTube Analytics, public comments with optional API key), read-only via Google OAuth.
-   - Stores data? **Yes, locally only** on the user's computer (`~/.creatoros`: encrypted OAuth tokens, SQLite history, logs without secrets). Nothing stored by the publisher.
-   - Sends data anywhere other than declared connectors? **Only Google's YouTube APIs** (`youtube.googleapis.com`, `youtubeanalytics.googleapis.com`, `oauth2.googleapis.com`). No telemetry, no publisher servers.
-   - Retention: until the user deletes `~/.creatoros` or disconnects; revocable at myaccount.google.com/permissions.
+1. Portal → **Submit** → **Plugin bundle**.
+2. **Repository:** `matteys001/youtube-claude-mcp` · **Plugin path:** `plugin` · **Branch:** `main`.
+3. **Validate.** Expect no blocking findings.
+4. **Data-handling answers:**
+   - Reads personal data? **Only what the user uploads**: their own YouTube Studio export files, in the conversation.
+   - Stores data? **No.** The plugin has no server and no storage.
+   - Sends data anywhere? **No.** No network calls; the script only reads the file it is given.
    - Intended for under-18s? **No.**
-6. Submit; watch the scan result and reviewer notes in the portal. Updates later ship by merging to `main`.
+5. Submit and watch the scan result and reviewer notes.
 
 ## Google OAuth (for a smooth public release)
 
@@ -49,7 +43,9 @@ For broad use: create one CreatorOS **Desktop app** client, ship it as `creatoro
 publish the Google app and complete Google verification for `youtube.readonly` and `yt-analytics.readonly`
 (needs homepage, privacy policy on your domain, scope justification, demo video).
 
-## Future: MCP connector listing (Phase 6)
+## Next: MCP connector listing (Phase 6)
+
+Detailed plan: [REMOTE_CONNECTOR_PLAN.md](REMOTE_CONNECTOR_PLAN.md).
 
 Host CreatorOS as a remote server (Streamable HTTP, OAuth 2.0, per-user tenant isolation) to work in claude.ai chat and on mobile,
 then submit it as an **MCP connector** and pair it with this plugin.
@@ -69,4 +65,6 @@ then submit it as an **MCP connector** and pair it with this plugin.
 | Server env name not accepted | Fix | Fixed in 0.3.2: env vars use `CLAUDE_PLUGIN_OPTION_<KEY>` |
 | `uv.lock` too large to inspect | Policy hold | Standard lockfile (pins every package + hashes); required by the pinning rule — reviewer checks |
 | `launch.py` not followed | Policy hold | Small readable Python launcher that runs `uv run --locked` — reviewer checks |
-| Local MCP servers accepted only from Verified organizations | Info (future) | Not refused yet. Long-term path: host CreatorOS remotely (Phase 6) and submit as an MCP connector, or get the organization verified |
+| Local MCP servers accepted only from Verified organizations | **Blocking** (Dec 2026) | Fixed in 0.4.0: plugin moved to `plugin/`, skills-only; hosted connector planned in `REMOTE_CONNECTOR_PLAN.md` |
+| May use a credential from the user's machine (2) | **Blocking** | Fixed in 0.4.0: the plugin reads no files from the user's machine; credentials only matter for the separately installed local server |
+| `uv.lock` couldn't be inspected | **Blocking** | Fixed in 0.4.0: lockfile and launcher removed (no local server in the plugin) |

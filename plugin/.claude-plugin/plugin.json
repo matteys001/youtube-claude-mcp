@@ -1,8 +1,8 @@
 {
   "name": "creatoros-youtube",
   "displayName": "CreatorOS – YouTube Creator Intelligence",
-  "version": "0.3.5",
-  "description": "Ask Claude how your YouTube channel is really doing: private analytics, per-video bottlenecks, fair comparisons, best publishing times and audience questions. Read-only; runs locally on your computer.",
+  "version": "0.4.0",
+  "description": "Ask Claude how your YouTube channel is really doing. Upload your YouTube Studio analytics export and get per-video bottlenecks (click, discovery, retention, subscriber conversion), fair same-format comparisons, publishing-time patterns and a weekly action plan. Read-only; nothing is installed on your computer.",
   "author": {
     "name": "Sumit Mattey",
     "email": "sumit@matteys.com",
@@ -18,7 +18,7 @@
     "content-strategy",
     "growth"
   ],
-  "documentationUrl": "https://github.com/matteys001/youtube-claude-mcp#readme",
+  "documentationUrl": "https://github.com/matteys001/youtube-claude-mcp/blob/main/plugin/README.md",
   "privacyPolicyUrl": "https://github.com/matteys001/youtube-claude-mcp/blob/main/PRIVACY.md",
   "termsOfServiceUrl": "https://github.com/matteys001/youtube-claude-mcp/blob/main/TERMS.md",
   "supportUrl": "https://github.com/matteys001/youtube-claude-mcp/issues"

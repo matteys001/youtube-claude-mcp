@@ -8,6 +8,14 @@
 
 CreatorOS runs **entirely on your own computer**. It has no CreatorOS server, no account system, no analytics and no tracking. Your YouTube data travels only between your computer and Google, and is shown to Claude when you ask a question.
 
+## Claude directory plugin
+
+The CreatorOS **plugin** (the `plugin/` folder, listed in the Claude directory) contains only instructions for Claude
+and a small analysis script. It installs no server, asks for no keys or sign-in, and reads only the YouTube Studio
+export files you choose to upload into your conversation. Those files are handled by Anthropic under the
+[Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy); the publisher of CreatorOS never receives them.
+Sections 1 to 5 below describe the separately installed local server.
+
 ## 1. What data CreatorOS accesses
 
 With your permission (Google sign-in, read-only), CreatorOS reads from Google's YouTube APIs:

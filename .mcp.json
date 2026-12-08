@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "creatoros": {
-      "command": "python",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/launch.py"]
-    }
-  }
-}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-12-08
+- Directory plugin moved to `plugin/` and made **skills-only** to meet the directory rule that local MCP servers are accepted only from Verified organizations. Removed `.mcp.json`, `launch.py` and `uv.lock`; the plugin reads no credentials from the user's machine.
+- `youtube-channel-review` skill now works without the server: it analyses an uploaded YouTube Studio export with `scripts/analyze_export.py` (standard library only), and still uses CreatorOS `youtube_*` tools when they are connected.
+- Local MCP server unchanged; installed manually (Claude Desktop extension or Claude Code). Hosted connector planned in `docs/REMOTE_CONNECTOR_PLAN.md`.
+
 ## 0.3.5 — 2026-11-05
 - Plugin no longer declares settings, so the server starts in Cowork (which cannot collect plugin settings). Credentials are read from `.creatoros` (`client_secret.json`, optional `api_key.txt`).
 

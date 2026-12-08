@@ -330,15 +330,6 @@ def test_oauth_client_from_plugin_settings(monkeypatch):
     assert config.oauth_client_config() is None
 
 
-def test_launcher_reports_missing_uv(monkeypatch, capsys):
-    import importlib.util, pathlib
-    spec = importlib.util.spec_from_file_location("launch", pathlib.Path(__file__).parent.parent / "launch.py")
-    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-    monkeypatch.setattr(mod, "find_uv", lambda: None)
-    assert mod.main() == 1
-    assert "uv" in capsys.readouterr().err
-
-
 def test_plugin_option_env_names(monkeypatch):
     monkeypatch.setenv("CLAUDE_PLUGIN_OPTION_GOOGLE_CLIENT_ID", "p.apps.googleusercontent.com")
     monkeypatch.setenv("CLAUDE_PLUGIN_OPTION_GOOGLE_CLIENT_SECRET", "ps")
