@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.4 — 2026-12-09
+- README file list written as plain text. The plugin has no commands, hooks, scripts or servers.
+
 ## 0.4.3 — 2026-12-08
 - The skill works only from YouTube Studio exports the user uploads; it no longer refers to any other tools.
 - Privacy policy rewritten for the plugin: no installs, no network requests, no data stored by the publisher.

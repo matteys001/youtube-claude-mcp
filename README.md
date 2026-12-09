@@ -24,11 +24,8 @@ confidence level) and a **recommendation** (a suggestion to test, not a proven c
 
 ## Contents
 
-```
-.claude-plugin/plugin.json
-README.md
-LICENSE
-skills/youtube-channel-review/SKILL.md
-```
+- `.claude-plugin/plugin.json` – plugin manifest
+- `skills/youtube-channel-review/SKILL.md` – the skill (instructions only; no commands or scripts)
+- `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`, `CHANGELOG.md`
 
 License: MIT · Support: https://github.com/matteys001/youtube-claude-mcp/issues
